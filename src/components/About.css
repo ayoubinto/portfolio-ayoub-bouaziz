@@ -1,0 +1,9 @@
+.about__content {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  max-width: 75ch;
+}

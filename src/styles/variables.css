@@ -1,0 +1,33 @@
+/* Design tokens — palette et échelle utilisées dans tout le site.
+   Modifier une valeur ici la répercute automatiquement partout. */
+:root {
+  /* Palette claire (par défaut) */
+  --color-primary: #0B2545;      /* bleu marine — identité visuelle */
+  --color-accent: #3D7DFF;       /* bleu technique — liens, interactions */
+  --color-bg: #ffffff;
+  --color-bg-alt: #F4F6F9;       /* gris très clair pour alterner les sections */
+  --color-surface: #ffffff;      /* fond des cartes */
+  --color-text: #14181F;
+  --color-text-muted: #5B6472;
+  --color-border: #E2E6ED;
+  --shadow-soft: 0 4px 16px rgba(11, 37, 69, 0.06);
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.4s ease;
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+/* Mode sombre : activé quand data-theme="dark" est posé sur <html> */
+[data-theme='dark'] {
+  --color-primary: #13294B;
+  --color-accent: #5B9BFF;
+  --color-bg: #0E1116;
+  --color-bg-alt: #151920;
+  --color-surface: #1A1E26;
+  --color-text: #F2F4F7;
+  --color-text-muted: #9CA5B3;
+  --color-border: #2A2F3A;
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+}

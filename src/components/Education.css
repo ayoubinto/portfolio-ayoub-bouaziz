@@ -1,0 +1,21 @@
+.education__card {
+  padding: 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.education__icon {
+  font-size: 1.8rem;
+  color: var(--color-accent);
+  background-color: var(--color-bg-alt);
+  padding: 16px;
+  border-radius: var(--radius-md);
+}
+
+.education__card h3 { color: var(--color-primary); margin-bottom: 6px; }
+[data-theme='dark'] .education__card h3 { color: var(--color-text); }
+
+.education__school { color: var(--color-text-muted); font-size: 0.92rem; }
+.education__period { color: var(--color-text-muted); font-size: 0.85rem; margin-top: 2px; }
