@@ -1,68 +1,98 @@
-import React from 'react';
-import { FaLinkedin, FaGithub, FaDownload } from 'react-icons/fa';
+import React, { useEffect, useState } from 'react';
+import { FaLinkedin, FaGithub, FaDownload, FaArrowRight } from 'react-icons/fa';
+import { profile } from '../data/profile.js';
 import './Hero.css';
 
-// Section d'accueil : identité, accroche, actions principales
-// et un motif graphique abstrait (nœuds reliés) évoquant l'IA / la data.
+// Rotation des domaines affichés sous le titre.
+function useRotatingWord(words, delay = 2200) {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = setInterval(() => setIndex((i) => (i + 1) % words.length), delay);
+    return () => clearInterval(id);
+  }, [words, delay]);
+  return words[index];
+}
+
+// Section d'accueil : photo, identité, accroche, actions principales et chiffres clés.
 export default function Hero() {
+  const role = useRotatingWord(profile.roles);
+
   return (
     <section id="accueil" className="hero">
+      <div className="hero__glow hero__glow--1" aria-hidden="true" />
+      <div className="hero__glow hero__glow--2" aria-hidden="true" />
+
       <div className="container hero__inner">
         <div className="hero__content">
-          <h1 className="hero__name">Ayoub Bouaziz</h1>
-          <p className="hero__title">
-            Étudiant Ingénieur en Intelligence Artificielle & Big Data
-          </p>
-          <p className="hero__tagline">
-            « Passionné par la Data Science, le Machine Learning et le Deep Learning »
+          <span className="hero__availability">
+            <span className="hero__dot" /> {profile.availability}
+          </span>
+
+          <h1 className="hero__name">
+            Bonjour, je suis <span className="text-gradient">{profile.name}</span>
+          </h1>
+          <p className="hero__title">{profile.title}</p>
+          <p className="hero__role">
+            Passionné par <span key={role} className="hero__role-word">{role}</span>
           </p>
 
           <div className="hero__actions">
-            <a href="#projets" className="btn btn-primary">
-              Voir mes projets
+            <a href="#projets" className="btn btn-gradient">
+              Voir mes projets <FaArrowRight />
             </a>
-            {/* TODO : dépose ton CV dans public/assets/cv et adapte le nom du fichier si besoin */}
-            <a href="/assets/cv/CV_Ayoub_Bouaziz.pdf" className="btn btn-outline" download>
+            <a href={profile.cvUrl} className="btn btn-outline" download>
               <FaDownload /> Télécharger mon CV
             </a>
           </div>
 
-          {/* TODO : remplace ces deux liens par tes vrais profils */}
-          <div className="hero__socials">
-            <a href="https://www.linkedin.com/in/bouaziz2000/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <FaLinkedin />
-            </a>
-            <a href="https://github.com/ayoubinto" target="_blank" rel="noreferrer" aria-label="GitHub">
-              <FaGithub />
-            </a>
+          <div className="hero__bottom">
+            <div className="hero__socials">
+              <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <FaLinkedin />
+              </a>
+              <a href={profile.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub">
+                <FaGithub />
+              </a>
+            </div>
+            <div className="hero__stats">
+              {profile.stats.map((s) => (
+                <div key={s.label} className="hero__stat">
+                  <strong>{s.value}</strong>
+                  <span>{s.label}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="hero__graphic" aria-hidden="true">
-  <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+        <div className="hero__visual">
+          <svg className="hero__network" viewBox="0 0 320 320" aria-hidden="true">
+            <g className="network-lines">
+              <line x1="30" y1="70" x2="160" y2="10" />
+              <line x1="160" y1="10" x2="295" y2="80" />
+              <line x1="295" y1="80" x2="300" y2="220" />
+              <line x1="300" y1="220" x2="170" y2="310" />
+              <line x1="170" y1="310" x2="25" y2="240" />
+              <line x1="25" y1="240" x2="30" y2="70" />
+            </g>
+            <g className="network-nodes">
+              <circle className="node node-1" cx="30" cy="70" r="6" />
+              <circle className="node node-2" cx="160" cy="10" r="7" />
+              <circle className="node node-3" cx="295" cy="80" r="5" />
+              <circle className="node node-4" cx="300" cy="220" r="7" />
+              <circle className="node node-5" cx="170" cy="310" r="6" />
+              <circle className="node node-6" cx="25" cy="240" r="5" />
+            </g>
+          </svg>
 
-    <g className="network-lines">
-      <line x1="60" y1="70" x2="160" y2="40" />
-      <line x1="60" y1="70" x2="90" y2="160" />
-      <line x1="160" y1="40" x2="250" y2="90" />
-      <line x1="160" y1="40" x2="90" y2="160" />
-      <line x1="250" y1="90" x2="220" y2="200" />
-      <line x1="90" y1="160" x2="220" y2="200" />
-      <line x1="90" y1="160" x2="130" y2="260" />
-      <line x1="220" y1="200" x2="130" y2="260" />
-    </g>
+          <div className="hero__photo-ring">
+            <img src={profile.photo} alt={`Photo de ${profile.name}`} className="hero__photo" />
+          </div>
 
-    <g className="network-nodes">
-      <circle className="node node-1" cx="60" cy="70" r="6" />
-      <circle className="node node-2" cx="160" cy="40" r="8" />
-      <circle className="node node-3" cx="250" cy="90" r="5" />
-      <circle className="node node-4" cx="90" cy="160" r="9" />
-      <circle className="node node-5" cx="220" cy="200" r="6" />
-      <circle className="node node-6" cx="130" cy="260" r="7" />
-    </g>
-
-  </svg>
-</div>
+          <span className="hero__chip hero__chip--1">🤖 IA & Big Data</span>
+          <span className="hero__chip hero__chip--2">🎓 PFE 2027</span>
+        </div>
       </div>
     </section>
   );

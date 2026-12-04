@@ -11,6 +11,8 @@
   --color-text-muted: #5B6472;
   --color-border: #E2E6ED;
   --shadow-soft: 0 4px 16px rgba(11, 37, 69, 0.06);
+  --shadow-hover: 0 18px 40px rgba(11, 37, 69, 0.14);
+  --gradient-accent: linear-gradient(135deg, #3D7DFF 0%, #7C5CFF 55%, #06B6D4 100%);
   --radius-md: 12px;
   --radius-lg: 20px;
   --transition-fast: 0.2s ease;
@@ -30,4 +32,5 @@
   --color-text-muted: #9CA5B3;
   --color-border: #2A2F3A;
   --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.55);
 }

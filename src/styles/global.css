@@ -28,6 +28,23 @@ section { padding: 96px 0; }
 }
 [data-theme='dark'] .section-title { color: var(--color-text); }
 
+.section-title::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 4px;
+  background: var(--gradient-accent);
+}
+
+.text-gradient {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .section-subtitle {
   color: var(--color-text-muted);
   margin-bottom: 48px;
@@ -53,6 +70,12 @@ section { padding: 96px 0; }
   color: #fff;
   box-shadow: var(--shadow-soft);
 }
+.btn-gradient {
+  background: var(--gradient-accent);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(61, 125, 255, 0.35);
+}
+.btn-gradient:hover { box-shadow: 0 14px 30px rgba(61, 125, 255, 0.45); }
 .btn-outline {
   background-color: transparent;
   color: var(--color-primary);
