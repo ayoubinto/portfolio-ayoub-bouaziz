@@ -4,7 +4,7 @@
 // puis remplace la valeur de "photo" ci-dessous par '/assets/images/photo.jpg'.
 export const profile = {
   name: 'Ayoub Bouaziz',
-  photo: '/assets/images/photo-placeholder.svg',
+  photo: '/assets/images/photo.jpg',
   availability: 'Recherche un stage PFE 2027',
   title: 'Élève-ingénieur en Intelligence Artificielle & Big Data',
   roles: ['Machine Learning', 'Deep Learning', 'Computer Vision', 'Document AI & LLM', 'Data Science'],
