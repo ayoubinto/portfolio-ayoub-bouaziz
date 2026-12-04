@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FaLinkedin, FaGithub, FaDownload, FaArrowRight } from 'react-icons/fa';
 import { profile } from '../data/profile.js';
 import useCountUp from '../hooks/useCountUp.js';
+import CircuitBackground from './circuit/CircuitBackground.jsx';
+import CircuitRing from './circuit/CircuitRing.jsx';
 import './Hero.css';
 
 // Rotation des domaines affichés sous le titre.
@@ -28,9 +30,22 @@ function Stat({ value, label }) {
 // Section d'accueil : photo, identité, accroche, actions principales et chiffres clés.
 export default function Hero() {
   const role = useRotatingWord(profile.roles);
+  const sectionRef = useRef(null);
+  const [onScreen, setOnScreen] = useState(true);
+
+  // Met en pause les animations du circuit quand l'accueil n'est plus visible
+  // (économise le processeur et la batterie pendant la lecture du reste du site).
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return undefined;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="accueil" className="hero">
+    <section id="accueil" ref={sectionRef} className={`hero ${onScreen ? '' : 'is-paused'}`}>
+      <CircuitBackground />
       <div className="hero__glow hero__glow--1" aria-hidden="true" />
       <div className="hero__glow hero__glow--2" aria-hidden="true" />
 
@@ -75,24 +90,7 @@ export default function Hero() {
         </div>
 
         <div className="hero__visual">
-          <svg className="hero__network" viewBox="0 0 320 320" aria-hidden="true">
-            <g className="network-lines">
-              <line x1="30" y1="70" x2="160" y2="10" />
-              <line x1="160" y1="10" x2="295" y2="80" />
-              <line x1="295" y1="80" x2="300" y2="220" />
-              <line x1="300" y1="220" x2="170" y2="310" />
-              <line x1="170" y1="310" x2="25" y2="240" />
-              <line x1="25" y1="240" x2="30" y2="70" />
-            </g>
-            <g className="network-nodes">
-              <circle className="node node-1" cx="30" cy="70" r="6" />
-              <circle className="node node-2" cx="160" cy="10" r="7" />
-              <circle className="node node-3" cx="295" cy="80" r="5" />
-              <circle className="node node-4" cx="300" cy="220" r="7" />
-              <circle className="node node-5" cx="170" cy="310" r="6" />
-              <circle className="node node-6" cx="25" cy="240" r="5" />
-            </g>
-          </svg>
+          <CircuitRing />
 
           <div className="hero__photo-ring">
             <img src={profile.photo} alt={`Photo de ${profile.name}`} className="hero__photo" />
