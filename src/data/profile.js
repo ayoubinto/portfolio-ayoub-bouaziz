@@ -8,6 +8,7 @@ export const profile = {
   availability: 'Recherche un stage PFE 2027',
   title: 'Élève-ingénieur en Intelligence Artificielle & Big Data',
   roles: ['Machine Learning', 'Deep Learning', 'Computer Vision', 'Document AI & LLM', 'Data Science'],
+  email: 'ayoubbouaziz.33@gmail.com',
   cvUrl: '/assets/cv/CV_Ayoub_Bouaziz.pdf',
   linkedinUrl: 'https://www.linkedin.com/in/bouaziz2000/',
   githubUrl: 'https://github.com/ayoubinto',
