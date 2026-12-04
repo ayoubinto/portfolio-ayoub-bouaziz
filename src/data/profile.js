@@ -6,15 +6,14 @@ export const profile = {
   name: 'Ayoub Bouaziz',
   photo: '/assets/images/photo.webp',
   availability: 'Recherche un stage PFE 2027',
-  title: 'Élève-ingénieur en Intelligence Artificielle & Big Data',
+  title: 'Ingénieur en IA & Big Data',
   roles: ['Machine Learning', 'Deep Learning', 'Computer Vision', 'Document AI & LLM', 'Data Science'],
   email: 'ayoubbouaziz.33@gmail.com',
   cvUrl: '/assets/cv/CV_Ayoub_Bouaziz.pdf',
   linkedinUrl: 'https://www.linkedin.com/in/bouaziz2000/',
   githubUrl: 'https://github.com/ayoubinto',
   stats: [
-    { value: '4', label: 'Stages' },
+    { value: '4', label: 'Expériences en entreprise' },
     { value: '7', label: 'Projets IA & Data' },
-    { value: '97 %', label: 'Accuracy (XGBoost)' },
   ],
 };

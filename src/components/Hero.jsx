@@ -41,11 +41,11 @@ export default function Hero() {
           </span>
 
           <h1 className="hero__name">
-            Bonjour, je suis <span className="text-gradient">{profile.name}</span>
+            <span className="text-gradient">{profile.name}</span>
           </h1>
           <p className="hero__title">{profile.title}</p>
           <p className="hero__role">
-            Passionné par <span key={role} className="hero__role-word">{role}</span>
+            Conception de solutions en <span key={role} className="hero__role-word">{role}</span>
           </p>
 
           <div className="hero__actions">
