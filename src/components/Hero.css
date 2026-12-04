@@ -142,8 +142,12 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center top;
   border: 5px solid var(--color-bg);
-  background: var(--color-bg-alt);
+  /* Fond derrière la photo détourée : suit le thème clair / sombre */
+  background:
+    radial-gradient(circle at 50% 35%, color-mix(in srgb, #3D7DFF 30%, transparent) 0%, transparent 65%),
+    linear-gradient(160deg, color-mix(in srgb, #7C5CFF 18%, var(--color-bg-alt)) 0%, var(--color-bg-alt) 100%);
 }
 
 .hero__chip {
