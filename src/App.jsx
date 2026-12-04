@@ -9,12 +9,14 @@ import Experience from './components/Experience.jsx';
 import Education from './components/Education.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
+import ScrollExtras from './components/ScrollExtras.jsx';
 
 // Point d'assemblage de la page : chaque section est un composant
 // indépendant, listé ici dans l'ordre d'affichage.
 export default function App() {
   return (
     <ThemeProvider>
+      <ScrollExtras />
       <Navbar />
       <main>
         <Hero />

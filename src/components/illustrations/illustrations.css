@@ -1,0 +1,92 @@
+/* Styles et animations partagés par les illustrations SVG. */
+.illu { width: 100%; height: auto; overflow: visible; }
+
+.illu-device { fill: var(--color-primary); }
+[data-theme='dark'] .illu-device { fill: #2A3344; }
+.illu-screen { fill: var(--color-bg); }
+.illu-card {
+  fill: var(--color-surface);
+  stroke: var(--color-border);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 8px 18px rgba(11, 37, 69, 0.12));
+}
+.illu-line { fill: var(--color-border); }
+.illu-stroke { stroke: var(--color-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.illu-code { font-family: var(--font-heading); font-weight: 700; font-size: 22px; fill: var(--color-accent); }
+
+/* Fond qui respire, orbite qui tourne */
+.illu-blob { transform-box: fill-box; transform-origin: center; animation: illu-breathe 7s ease-in-out infinite; }
+.illu-orbit { transform-box: fill-box; transform-origin: center; animation: illu-spin 40s linear infinite; }
+
+/* Barres du graphique qui montent en boucle */
+.illu-bars rect {
+  fill: url(#ws-grad);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: illu-bar 3.2s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+/* Courbe qui se dessine */
+.illu-curve {
+  stroke: #06B6D4;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: illu-draw 3.2s ease-in-out infinite;
+}
+.illu-curve-dot { fill: #06B6D4; animation: illu-blink 3.2s ease-in-out infinite; }
+
+/* Réseau de neurones */
+.illu-nn-lines line { stroke: var(--color-accent); stroke-width: 1.5; opacity: 0.4; stroke-dasharray: 4 4; animation: illu-flow 1.6s linear infinite; }
+.illu-nn-node {
+  fill: var(--color-accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: illu-pulse 2.4s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+.illu-nn-node--out { fill: #7C5CFF; }
+
+/* Éléments flottants */
+.illu-float { animation: illu-float 6s ease-in-out infinite; }
+.illu-float--2 { animation-delay: -2s; animation-duration: 7s; }
+.illu-float--3 { animation-delay: -4s; }
+.illu-gear { animation: illu-spin-gear 8s linear infinite; }
+.illu-gear-body { fill: #7C5CFF; opacity: 0.85; }
+
+.illu-spark {
+  fill: #06B6D4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: illu-twinkle 3s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+/* Contact : avion + traînée + enveloppe */
+.illu-trail { stroke: var(--color-accent); stroke-width: 2; stroke-dasharray: 6 8; opacity: 0.5; animation: illu-flow 1.2s linear infinite; }
+.illu-plane { animation: illu-plane 4s ease-in-out infinite; }
+.illu-envelope { animation: illu-float 5s ease-in-out infinite; }
+
+@keyframes illu-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes illu-spin { to { transform: rotate(360deg); } }
+@keyframes illu-spin-gear { from { transform: translate(52px, 268px) rotate(0); } to { transform: translate(52px, 268px) rotate(360deg); } }
+@keyframes illu-bar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@keyframes illu-draw { 0% { stroke-dashoffset: 120; } 50%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -120; } }
+@keyframes illu-blink { 0%, 40% { opacity: 0; } 50%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes illu-flow { to { stroke-dashoffset: -16; } }
+@keyframes illu-pulse { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.3); opacity: 1; } }
+@keyframes illu-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes illu-twinkle { 0%, 100% { transform: scale(0.4); opacity: 0.2; } 50% { transform: scale(1.2); opacity: 1; } }
+@keyframes illu-plane {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-8px, 10px) rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .illu * { animation: none !important; }
+  .illu-curve { stroke-dashoffset: 0; }
+  .illu-gear { transform: translate(52px, 268px); }
+}

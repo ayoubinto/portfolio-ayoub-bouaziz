@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa';
 import useScrollReveal from '../hooks/useScrollReveal.js';
+import PaperPlane from './illustrations/PaperPlane.jsx';
 import './Contact.css';
 
 // Coordonnées + formulaire simple (nom, email, message).
@@ -31,6 +32,7 @@ export default function Contact() {
 
           <div className="contact__grid">
             <div className="contact__info card">
+              <div className="contact__illustration"><PaperPlane /></div>
               {/* TODO : remplace par ta vraie adresse email */}
               <a href="mailto:ton.email@example.com" className="contact__link">
                 <FaEnvelope /> ayoubbouaziz33@example.com

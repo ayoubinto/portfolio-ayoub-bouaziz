@@ -4,12 +4,15 @@ import ProjectCover from './ProjectCover.jsx';
 
 // Carte d'un projet. "featured" = grande carte horizontale.
 // Les boutons GitHub / Démo ne s'affichent que si le lien existe.
-export default function ProjectCard({ project, onOpen, featured = false }) {
+export default function ProjectCard({ project, onOpen, featured = false, index = 0 }) {
   const maxTech = featured ? 8 : 4;
   const extra = project.technologies.length - maxTech;
 
   return (
-    <article className={`project-card card ${featured ? 'project-card--featured' : ''}`}>
+    <article
+      className={`project-card card stagger-item ${featured ? 'project-card--featured' : ''}`}
+      style={{ '--i': index }}
+    >
       <button type="button" className="project-card__cover-btn" onClick={() => onOpen(project)} aria-label={`Voir les détails — ${project.title}`}>
         <ProjectCover project={project} large={featured} />
       </button>

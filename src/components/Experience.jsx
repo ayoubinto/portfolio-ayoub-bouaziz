@@ -15,8 +15,8 @@ export default function Experience() {
           <p className="section-subtitle">Stages et expériences professionnelles</p>
 
           <div className="timeline">
-            {experienceData.map((exp) => (
-              <div key={exp.id} className="timeline__item">
+            {experienceData.map((exp, i) => (
+              <div key={exp.id} className="timeline__item stagger-item stagger-item--left" style={{ '--i': i }}>
                 <div className="timeline__dot" />
                 <div className="timeline__content card">
                   <div className="timeline__header">

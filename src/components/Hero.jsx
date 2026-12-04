@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { FaLinkedin, FaGithub, FaDownload, FaArrowRight } from 'react-icons/fa';
 import { profile } from '../data/profile.js';
+import useCountUp from '../hooks/useCountUp.js';
 import './Hero.css';
 
 // Rotation des domaines affichés sous le titre.
@@ -12,6 +13,16 @@ function useRotatingWord(words, delay = 2200) {
     return () => clearInterval(id);
   }, [words, delay]);
   return words[index];
+}
+
+function Stat({ value, label }) {
+  const display = useCountUp(value);
+  return (
+    <div className="hero__stat">
+      <strong>{display}</strong>
+      <span>{label}</span>
+    </div>
+  );
 }
 
 // Section d'accueil : photo, identité, accroche, actions principales et chiffres clés.
@@ -57,10 +68,7 @@ export default function Hero() {
             </div>
             <div className="hero__stats">
               {profile.stats.map((s) => (
-                <div key={s.label} className="hero__stat">
-                  <strong>{s.value}</strong>
-                  <span>{s.label}</span>
-                </div>
+                <Stat key={s.label} value={s.value} label={s.label} />
               ))}
             </div>
           </div>

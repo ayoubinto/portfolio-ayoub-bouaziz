@@ -46,8 +46,8 @@ export default function Projects() {
           {showFeatured && <ProjectCard project={featured} onOpen={setSelected} featured />}
 
           <div className="projects__grid">
-            {filtered.map((project) => (
-              <ProjectCard key={project.id} project={project} onOpen={setSelected} />
+            {filtered.map((project, i) => (
+              <ProjectCard key={project.id} project={project} onOpen={setSelected} index={i} />
             ))}
           </div>
 

@@ -52,3 +52,7 @@
 @media (max-width: 768px) {
   .contact__grid { grid-template-columns: 1fr; }
 }
+
+.contact__illustration { max-width: 280px; margin: 0 auto 8px; width: 100%; }
+.contact__link { transition: color var(--transition-fast), transform var(--transition-fast); }
+.contact__link:hover { transform: translateX(6px); }
