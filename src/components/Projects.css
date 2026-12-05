@@ -224,3 +224,18 @@
   .modal-backdrop { padding: 0; align-items: flex-end; }
   .modal { max-height: 92vh; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 }
+
+/* Galerie de résultats dans la fenêtre de détails */
+.modal__gallery { display: grid; gap: 16px; }
+.modal__gallery figure { margin: 0; }
+.modal__gallery a {
+  display: block;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: #fff; /* les graphiques sont sur fond blanc */
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.modal__gallery a:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.modal__gallery img { display: block; width: 100%; height: auto; }
+.modal__gallery figcaption { margin-top: 6px; font-size: 0.82rem; color: var(--color-text-muted); }

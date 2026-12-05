@@ -68,6 +68,22 @@ export default function ProjectModal({ project, onClose }) {
             ))}
           </ul>
 
+          {project.gallery?.length > 0 && (
+            <>
+              <h4 className="modal__subtitle">Résultats</h4>
+              <div className="modal__gallery">
+                {project.gallery.map((img) => (
+                  <figure key={img.src}>
+                    <a href={img.src} target="_blank" rel="noreferrer" title="Ouvrir en grand">
+                      <img src={img.src} alt={img.caption} loading="lazy" />
+                    </a>
+                    <figcaption>{img.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </>
+          )}
+
           <h4 className="modal__subtitle">Technologies</h4>
           <div className="project-card__tech">
             {project.technologies.map((tech) => (

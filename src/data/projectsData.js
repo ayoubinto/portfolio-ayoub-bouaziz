@@ -8,6 +8,8 @@
 //   cover      : clé d'illustration ('document' | 'health' | 'vision' | 'brain' | 'chart' | 'image' | 'text')
 //   image      : (optionnel) capture d'écran, ex. '/assets/projects/diabete/1.png'
 //                → si renseigné, remplace l'illustration générée.
+//   gallery    : (optionnel) graphiques ou captures affichés dans la fenêtre de détails,
+//                ex. [{ src: '/assets/projects/xxx/1.webp', caption: 'Légende' }]
 //   githubUrl / demoUrl : null si non disponible (le bouton est alors masqué).
 
 export const projectCategories = [
@@ -79,6 +81,42 @@ export const projectsData = [
   },
 
   {
+    id: 'feature-selection-pca',
+    title: 'Feature Selection vs PCA — Benchmark de réduction de dimension',
+    category: 'Machine Learning',
+    featured: false,
+    status: 'Terminé',
+    context: 'Projet Data Mining · 2026',
+    cover: 'chart',
+    image: null,
+    summary:
+      "Comparaison de la sélection de variables et de la PCA sur 5 classifieurs : 30 % de variables en moins pour une perte de F1 de seulement 1 point.",
+    description:
+      "Étude de l'impact de la réduction de dimension sur la classification de spams (jeu de données Spambase : 4 601 emails, 57 variables). Trois approches sont comparées — toutes les variables, sélection de variables et PCA — en termes de performance, de temps de calcul et d'interprétabilité. Les configurations sont choisies par validation croisée, puis évaluées une seule fois sur un jeu de test séparé. Conclusion : la sélection de variables conserve presque toute la performance tout en gardant des variables interprétables, alors que la PCA perd davantage.",
+    highlights: [
+      '5 classifieurs comparés (Logistic Regression, Random Forest, SVM, KNN, XGBoost) face à un modèle de référence naïf.',
+      '4 méthodes de sélection (ANOVA, information mutuelle, RFE, importance Random Forest) et la PCA, testées à 10, 20 et 40 dimensions.',
+      'Meilleur modèle : XGBoost avec les 57 variables — F1 0,950 et ROC AUC 0,992 sur le jeu de test.',
+      'Avec 40 variables (−30 %) choisies par importance Random Forest, XGBoost garde un F1 de 0,939.',
+      'La PCA à 40 composantes (87 % de variance expliquée) descend à un F1 de 0,918 et rend les variables non interprétables.',
+      "Analyse exploratoire complète : distribution des classes, corrélations, valeurs aberrantes et variance expliquée.",
+    ],
+    metrics: [
+      { value: '−30 %', label: 'Variables (57 → 40)' },
+      { value: '0,939', label: 'F1 après sélection' },
+      { value: '0,918', label: 'F1 avec la PCA' },
+    ],
+    gallery: [
+      { src: '/assets/projects/feature-selection-pca/f1-score.webp', caption: 'F1-score sur le jeu de test : toutes les variables, sélection de variables et PCA' },
+      { src: '/assets/projects/feature-selection-pca/dimensions.webp', caption: 'Nombre de dimensions retenues pour chaque modèle' },
+      { src: '/assets/projects/feature-selection-pca/variance-pca.webp', caption: 'PCA : variance expliquée cumulée selon le nombre de composantes' },
+    ],
+    technologies: ['Python', 'Scikit-learn', 'XGBoost', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
+    githubUrl: 'https://github.com/ayoubinto/feature-selection-pca-benchmark',
+    demoUrl: null,
+  },
+
+  {
     id: 'public-transport-recognition',
     title: 'Reconnaissance des transports publics',
     category: 'Computer Vision',
@@ -127,33 +165,6 @@ export const projectsData = [
     metrics: [],
     technologies: ['Python', 'PyTorch'],
     githubUrl: null,
-    demoUrl: null,
-  },
-
-  {
-    id: 'feature-selection-pca',
-    title: 'Feature Selection & PCA Benchmark',
-    category: 'Machine Learning',
-    featured: false,
-    status: 'En cours',
-    context: 'Projet Data Mining',
-    cover: 'chart',
-    image: null,
-    summary:
-      "Étude de l'impact de la sélection de variables et de la PCA sur les performances de plusieurs classifieurs (jeu de données Spambase).",
-    description:
-      "Projet de Data Mining comparant trois approches — toutes les variables, sélection de variables et PCA — sur le jeu de données Spambase (4 601 emails, 57 variables), en termes de performance, de coût de calcul et d'interprétabilité.",
-    highlights: [
-      'Modèles comparés : Logistic Regression, Random Forest, SVM, KNN et XGBoost.',
-      'Comparaison Baseline vs Feature Selection vs PCA.',
-      'Analyse du temps de calcul et de l’interprétabilité des modèles.',
-    ],
-    metrics: [
-      { value: '57', label: 'Variables initiales' },
-      { value: '5', label: 'Modèles comparés' },
-    ],
-    technologies: ['Python', 'Scikit-learn', 'XGBoost', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
-    githubUrl: 'https://github.com/ayoubinto/feature-selection-pca-benchmark',
     demoUrl: null,
   },
 
